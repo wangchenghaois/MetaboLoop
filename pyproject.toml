@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "metaboloop"
+version = "0.1.0"
+description = "Local-first personal CGM event analysis and reporting"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["cgm", "metabolic-health", "n-of-1", "bioinformatics", "wellness"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = ["numpy>=1.24", "pandas>=2.0"]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6", "build>=1"]
+
+[project.scripts]
+metaboloop = "metaboloop.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/metaboloop"]
+
+[tool.hatch.build]
+exclude = ["/.venv", "/.uv-cache", "/dist", "/build", "**/__pycache__", "**/*.egg-info"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
